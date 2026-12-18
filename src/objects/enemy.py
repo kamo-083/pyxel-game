@@ -1,10 +1,10 @@
 import pyxel
 
 class Enemy:
-    def __init__(self):
+    def __init__(self, posX, posY):
         # 位置
-        self.position_x = 30
-        self.position_y = 10
+        self.position_x = posX
+        self.position_y = posY
 
         # 画像サイズ
         self.width = 10
@@ -12,7 +12,8 @@ class Enemy:
         self.image_u = 19
         self.image_v = 24
 
-        # 当たり判定用の半径
+        # 当たり判定
+        self.collision_type = "circle"
         self.radius = self.height / 2
 
     def update(self):
@@ -30,4 +31,4 @@ class Enemy:
                   self.image_u, self.image_v + frame * self.height, self.width, self.height, 7)
 
         # 当たり判定のデバッグ表示
-        pyxel.circb(self.position_x, self.position_y, self.radius, 8)
+        #pyxel.circb(self.position_x, self.position_y, self.radius, 8)

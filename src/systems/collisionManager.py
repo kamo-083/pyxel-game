@@ -1,4 +1,4 @@
-from systems.collision import check_circle
+from systems.collision import check_capsule_circle, check_circle
 
 class CollisionManager:
     def __init__(self):
@@ -25,7 +25,12 @@ class CollisionManager:
             if obj is player:
                 continue
 
-            if check_circle(player, obj):
+            if obj.collision_type == "capsule":
+                is_hit = check_capsule_circle(obj, player)
+            else:
+                is_hit = check_circle(player, obj)
+
+            if is_hit:
                 hits.append(obj)
 
         return hits
