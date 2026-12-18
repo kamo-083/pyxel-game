@@ -12,7 +12,7 @@ class App:
         self.titleScene = TitleScene()
         self.gameScene = GameScene()
         self.resultScene = ResultScene()
-        self.scene = "title"
+        self.scene = "game"
 
         pyxel.playm(0, loop=True)
         pyxel.playm(1, loop=True)
